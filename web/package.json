@@ -1,0 +1,37 @@
+{
+  "name": "immersion-lunch-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.dev node_modules/next/dist/bin/next dev",
+    "build": "next build",
+    "start": "node --env-file-if-exists=.env.dev node_modules/next/dist/bin/next start",
+    "typecheck": "tsc --noEmit",
+    "db:local": "node scripts/local-db.mjs",
+    "db:migrate": "node --env-file-if-exists=.env.dev scripts/migrate.mjs",
+    "admin:create": "node --env-file-if-exists=.env.dev scripts/create-admin.mjs",
+    "test": "node tests/run.mjs",
+    "vercel-build": "node scripts/migrate.mjs && next build"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^5.3.0",
+    "exceljs": "^4.4.0",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "typescript": "^7.0.2"
+  }
+}

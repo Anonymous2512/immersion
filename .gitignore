@@ -1,0 +1,24 @@
+node_modules/
+.next/
+.expo/
+.env
+.env.*
+!.env.example
+.pgdata*/
+*.tsbuildinfo
+.vercel/
+mobile/android/
+mobile/ios/
+*.apk
+*.keystore
+*.jks
+keystore.properties
+
+# Student data must never be committed
+*.xlsx
+*.xls
+*.csv
+*.log
+mobile/keystore.properties
+!/bits-wilp-immersion.apk
+.claude/
