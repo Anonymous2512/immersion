@@ -1,0 +1,26 @@
+# The whole backend on one machine:  docker compose --env-file web/.env.dev up -d --build
+# web/.env.dev must set APP_SECRET. Data survives restarts in the "data" volume.
+# Create your login afterwards:  docker compose exec web node scripts/create-admin.mjs
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: immersion
+      POSTGRES_PASSWORD: postgres # reachable only from the web container
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d immersion"]
+      interval: 3s
+      retries: 20
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/immersion
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET in web/.env.dev}
+      ORG_NAME: ${ORG_NAME:-BITS WILP Immersion}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+volumes: { data: {} }
